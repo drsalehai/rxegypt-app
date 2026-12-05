@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0e2246"/>
+      <stop offset="50%" stop-color="#061329"/>
+      <stop offset="100%" stop-color="#020714"/>
+    </radialGradient>
+
+    <!-- Neon Glow Filter -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur1"/>
+      <feGaussianBlur stdDeviation="32" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Cross Glass Gradients -->
+    <linearGradient id="glassFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="40%" stop-color="#06b6d4" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <linearGradient id="glassStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Rx Neon Gradient -->
+    <linearGradient id="neonRxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <linearGradient id="neonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Robot Gradients -->
+    <linearGradient id="robotWhite" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <linearGradient id="robotCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. BACKGROUND LAYER (Squircle App Icon Canvas) -->
+  <g id="Layer-1-Background">
+    <rect width="1024" height="1024" rx="220" fill="url(#bgGrad)"/>
+    <rect x="8" y="8" width="1008" height="1008" rx="214" fill="none" stroke="#1e293b" stroke-width="2" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- 2. AMBIENT LIGHT LAYER -->
+  <g id="Layer-2-AmbientGlow" filter="url(#neonGlow)">
+    <circle cx="512" cy="512" r="250" fill="#06b6d4" fill-opacity="0.18"/>
+    <circle cx="512" cy="512" r="150" fill="#10b981" fill-opacity="0.14"/>
+  </g>
+
+  <!-- 3. FROSTED GLASS PHARMACY CROSS LAYER -->
+  <g id="Layer-3-FrostedGlassCross">
+    <!-- Outer Glow Silhouette -->
+    <path d="M 420 185 H 604 V 420 H 839 V 604 H 604 V 839 H 420 V 604 H 185 V 420 H 420 Z"
+          fill="none" stroke="#06b6d4" stroke-width="24" stroke-opacity="0.25" filter="url(#neonGlow)" stroke-linejoin="round"/>
+    
+    <!-- Cross Glass Geometric Body -->
+    <path d="M 420 185 Q 420 172 433 172 H 591 Q 604 172 604 185 V 420 H 839 Q 852 420 852 433 V 591 Q 852 604 839 604 H 604 V 839 Q 604 852 591 852 H 433 Q 420 852 420 839 V 604 H 185 Q 172 604 172 591 V 433 Q 172 420 185 420 H 420 Z"
+          fill="url(#glassFill)" stroke="url(#glassStroke)" stroke-width="8" stroke-linejoin="round" filter="url(#softGlow)"/>
+
+    <!-- Specular Bevel Highlights -->
+    <path d="M 432 182 H 592 M 182 432 V 592" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- 4. LUMINOUS RX MONOGRAM LAYER -->
+  <g id="Layer-4-RxMonogram">
+    <!-- Monogram Outer Neon Aura -->
+    <g filter="url(#neonGlow)" opacity="0.6">
+      <path d="M 330 330 H 490 C 560 330 580 390 580 440 C 580 495 540 540 470 540 H 405 V 700 H 330 Z" fill="none" stroke="#00f2fe" stroke-width="50" stroke-linejoin="round"/>
+      <path d="M 450 530 L 570 700" stroke="#06b6d4" stroke-width="50" stroke-linecap="round"/>
+      <path d="M 500 480 L 710 700" stroke="#06b6d4" stroke-width="46" stroke-linecap="round"/>
+      <path d="M 710 480 L 500 700" stroke="#10b981" stroke-width="46" stroke-linecap="round"/>
+      <path d="M 710 700 Q 770 690 825 630" fill="none" stroke="#10b981" stroke-width="32" stroke-linecap="round"/>
+    </g>
+
+    <!-- LETTER R -->
+    <g id="Group-Letter-R">
+      <!-- Main Solid R Body -->
+      <path d="M 330 330 H 480 C 540 330 570 380 570 435 C 570 490 535 530 470 530 H 405 V 690 H 330 Z"
+            fill="url(#neonRxGrad)"/>
+      <!-- Inner Loop Cutout of R -->
+      <path d="M 405 400 H 470 C 495 400 510 415 510 435 C 510 455 495 470 470 470 H 405 Z"
+            fill="#061329" fill-opacity="0.9" stroke="url(#glassStroke)" stroke-width="4"/>
+      <!-- R Diagonal Leg -->
+      <path d="M 445 520 L 570 690"
+            stroke="url(#neonRxGrad)" stroke-width="68" stroke-linecap="round"/>
+      <!-- R Top Light Ridge -->
+      <path d="M 345 342 H 475 C 525 342 545 375 550 410"
+            fill="none" stroke="url(#neonHighlight)" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <!-- LETTER X -->
+    <g id="Group-Letter-X">
+      <path d="M 515 485 L 705 690"
+            stroke="url(#neonRxGrad)" stroke-width="68" stroke-linecap="round"/>
+      <path d="M 705 485 L 515 690"
+            stroke="url(#neonRxGrad)" stroke-width="68" stroke-linecap="round"/>
+      <!-- Horus Curved Protective Tail -->
+      <path d="M 705 690 C 760 690 805 660 835 605 C 795 640 750 660 705 665 Z"
+            fill="#10b981" filter="url(#softGlow)"/>
+      <path d="M 705 690 Q 770 685 825 615"
+            fill="none" stroke="#a7f3d0" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 5. ROBOT DOCTOR MASCOT (Sitting Perched on top of the R loop) -->
+  <g id="Layer-5-RobotDoctorMascot">
+    <!-- Dangling Legs -->
+    <g id="Subgroup-RobotLegs">
+      <rect x="438" y="328" width="18" height="46" rx="9" fill="url(#robotWhite)"/>
+      <ellipse cx="447" cy="376" rx="11" ry="7" fill="#06b6d4"/>
+      <ellipse cx="447" cy="375" rx="9" ry="5" fill="#e2e8f0"/>
+
+      <rect x="474" y="328" width="18" height="46" rx="9" fill="url(#robotWhite)"/>
+      <ellipse cx="483" cy="376" rx="11" ry="7" fill="#06b6d4"/>
+      <ellipse cx="483" cy="375" rx="9" ry="5" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Lab Coat & Torso -->
+    <g id="Subgroup-LabCoatAndTorso">
+      <!-- Ambient Cast Shadow -->
+      <ellipse cx="465" cy="336" rx="44" ry="12" fill="#020617" fill-opacity="0.6"/>
+      
+      <!-- Doctor's Coat Shape -->
+      <path d="M 425 260 C 425 250 440 248 465 248 C 490 248 505 250 505 260 L 512 334 C 512 340 500 344 465 344 C 430 344 418 340 418 334 Z"
+            fill="url(#robotCoat)" stroke="#94a3b8" stroke-width="1.5"/>
+      
+      <!-- V-Neck Lapels -->
+      <path d="M 445 250 L 465 295 L 485 250" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+      <path d="M 465 295 V 342" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,2"/>
+      
+      <!-- Inner Shirt / Tie -->
+      <polygon points="456,252 474,252 465,274" fill="#06b6d4"/>
+
+      <!-- Stethoscope Around Neck -->
+      <path d="M 448 262 Q 448 290 460 298 Q 472 290 472 262" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="460" cy="302" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+
+      <!-- Coat Pockets -->
+      <rect x="430" y="308" width="14" height="12" rx="2" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="486" y="308" width="14" height="12" rx="2" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+    </g>
+
+    <!-- Robot Arms -->
+    <g id="Subgroup-RobotArms">
+      <!-- Left Arm -->
+      <path d="M 424 262 Q 412 285 422 308" fill="none" stroke="url(#robotWhite)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="422" cy="310" r="6" fill="#e2e8f0"/>
+
+      <!-- Right Arm -->
+      <path d="M 506 262 Q 518 285 508 308" fill="none" stroke="url(#robotWhite)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="508" cy="310" r="6" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Robot Head & Face -->
+    <g id="Subgroup-RobotHead">
+      <!-- Head Base -->
+      <rect x="420" y="174" width="90" height="72" rx="26"
+            fill="url(#robotWhite)" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Top Gloss Highlight -->
+      <ellipse cx="465" cy="184" rx="28" ry="6" fill="#ffffff" fill-opacity="0.8"/>
+
+      <!-- Side Earbuds with Cyan LED -->
+      <rect x="414" y="194" width="7" height="30" rx="3.5" fill="#0f172a"/>
+      <circle cx="417" cy="209" r="3" fill="#00f2fe"/>
+      <rect x="509" y="194" width="7" height="30" rx="3.5" fill="#0f172a"/>
+      <circle cx="512" cy="209" r="3" fill="#00f2fe"/>
+
+      <!-- Visor Screen -->
+      <rect x="432" y="188" width="66" height="44" rx="14"
+            fill="url(#visorGrad)" stroke="#334155" stroke-width="1.5"/>
+
+      <!-- Joyful Smiling Cyan LED Eyes -->
+      <g filter="url(#softGlow)">
+        <path d="M 444 212 Q 451 202 458 212" fill="none" stroke="#00f2fe" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 472 212 Q 479 202 486 212" fill="none" stroke="#00f2fe" stroke-width="4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Glass Screen Reflection Curve -->
+      <path d="M 436 193 Q 465 190 492 196" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+
+      <!-- Top Antenna -->
+      <rect x="463" y="156" width="4" height="18" rx="2" fill="#64748b"/>
+      <circle cx="465" cy="154" r="6" fill="#00f2fe" filter="url(#softGlow)"/>
+    </g>
+  </g>
+</svg>

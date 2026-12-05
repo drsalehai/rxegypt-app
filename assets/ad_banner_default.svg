@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="RxEgypt Pharmacy Partner Banner">
+  <defs>
+    <linearGradient id="rxMedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#073B7D" />
+      <stop offset="55%" stop-color="#0B63CE" />
+      <stop offset="100%" stop-color="#1D7AF0" />
+    </linearGradient>
+    <linearGradient id="rxCardGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#rxMedGrad)" />
+
+  <!-- Subtle Medical Grid Circles -->
+  <circle cx="1060" cy="40" r="170" fill="#FFFFFF" fill-opacity="0.06" />
+  <circle cx="140" cy="290" r="140" fill="#FFFFFF" fill-opacity="0.07" />
+  <path d="M0 245 Q300 185 620 245 T1200 220 L1200 320 L0 320 Z" fill="#FFFFFF" fill-opacity="0.07" />
+
+  <!-- Left Vector Clinical Emblem -->
+  <g transform="translate(86, 56)">
+    <rect x="0" y="0" width="208" height="208" rx="34" fill="url(#rxCardGlass)" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2" />
+    <rect x="78" y="42" width="52" height="124" rx="14" fill="#FFFFFF" />
+    <rect x="42" y="78" width="124" height="52" rx="14" fill="#FFFFFF" />
+    <circle cx="104" cy="104" r="16" fill="#0B63CE" />
+  </g>
+
+  <!-- Right Arabic Clinical Copy -->
+  <g fill="#FFFFFF" font-family="Cairo, system-ui, -apple-system, sans-serif" text-anchor="end">
+    <rect x="650" y="34" width="250" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" />
+    <text x="775" y="58" font-size="16" font-weight="700" text-anchor="middle" fill="#EFF6FF">مساحة الرعاية الطبية المعتمدة</text>
+
+    <text x="1145" y="156" font-size="38" font-weight="800" fill="#FFFFFF">تغطية إعلانية مباشرة لصيادلة مصر</text>
+    <text x="1145" y="200" font-size="21" font-weight="600" fill="#DBEAFE">عروض شركات الدواء ومخازن التوزيع المعتمدة داخل RxEgypt</text>
+
+    <!-- Bottom Pill Highlights -->
+    <g transform="translate(0, 236)">
+      <rect x="915" y="0" width="230" height="44" rx="14" fill="#FFFFFF" />
+      <text x="1030" y="28" font-size="18" font-weight="800" text-anchor="middle" fill="#0B63CE">دليل الدواء المصري الشامل</text>
+
+      <rect x="660" y="0" width="235" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" />
+      <text x="777" y="28" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">أوفلاين 100% + طلب مخازن</text>
+    </g>
+  </g>
+</svg>
