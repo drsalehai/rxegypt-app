@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RxEgypt — نظام الصيدلية والمساعد الإكلينيكي</title>
+  <meta
+    name="description"
+    content="منصة RxEgypt لصيادلة مصر: تسعير الروشتات وسجل الآجل، المثائل والبدائل، فصل جرعات الكبار عن الأطفال، نسخة الديسكتوب وتطبيق الأندرويد APK."
+  />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    @font-face {
+      font-family: "CairoFallback";
+      src: url("/fonts/Cairo.ttf") format("truetype");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #0b192c;
+      --accent: #0057ff;
+      --ink-10: rgba(11, 25, 44, 0.1);
+      --ink-20: rgba(11, 25, 44, 0.2);
+      --ink-65: rgba(11, 25, 44, 0.65);
+      --accent-08: rgba(0, 87, 255, 0.08);
+      --accent-15: rgba(0, 87, 255, 0.15);
+      --font-display: "Alexandria", "CairoFallback", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans Arabic", "CairoFallback", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--ink-10);
+      position: sticky;
+      top: 0;
+      background-color: var(--bg);
+      z-index: 50;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      direction: ltr;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-65);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .shortage-pill {
+      border: 1px solid var(--ink-20);
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .shortage-pill.has-items {
+      border-color: var(--accent);
+      background-color: var(--accent-08);
+      color: var(--accent);
+    }
+
+    .nav-app-btn {
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: var(--bg);
+      padding: 7px 14px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-app-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Asymmetric Hero */
+    .hero {
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--ink-10);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      padding-top: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-65);
+      max-width: 44ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: var(--bg);
+      padding: 14px 24px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--accent);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: 14px 22px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .secondary-cta:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--ink-65);
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    /* Interactive Live Rx Ledger */
+    .rx-workbench {
+      border: 2px solid var(--ink);
+      background-color: var(--bg);
+      position: relative;
+    }
+
+    .rx-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--ink-20);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .rx-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rx-code {
+      font-family: var(--font-display);
+      color: var(--accent);
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .rx-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--ink-20);
+    }
+
+    .rx-tab {
+      padding: 14px 16px;
+      text-align: right;
+      border-left: 1px solid var(--ink-10);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rx-tab:last-child {
+      border-left: none;
+    }
+
+    .rx-tab-name {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .rx-tab-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-65);
+      margin-top: 2px;
+    }
+
+    .rx-tab.active {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .rx-tab.active .rx-tab-sub {
+      color: var(--bg);
+      opacity: 0.75;
+    }
+
+    .rx-body {
+      padding: 24px;
+      transition: opacity 0.18s ease;
+    }
+
+    .rx-body.updating {
+      opacity: 0.35;
+    }
+
+    .rx-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ink-10);
+      margin-bottom: 20px;
+    }
+
+    .drug-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .drug-ingredient {
+      font-size: 0.88rem;
+      color: var(--ink-65);
+      margin-top: 4px;
+    }
+
+    .price-box {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .price-value {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .price-unit {
+      font-size: 0.78rem;
+      color: var(--ink-65);
+    }
+
+    /* Dose Toggle (Adult vs Pediatric Strict Separation) */
+    .dose-panel {
+      border: 1px solid var(--ink-20);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dose-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dose-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .dose-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+    }
+
+    .dose-btn {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dose-btn.active {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .dose-text {
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .dose-warning {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Alternatives List */
+    .alt-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-65);
+      margin-bottom: 10px;
+    }
+
+    .alt-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .alt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--ink-10);
+      font-size: 0.88rem;
+    }
+
+    .alt-name {
+      font-weight: 600;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .alt-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .alt-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rx-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ink-10);
+      flex-wrap: wrap;
+    }
+
+    .stock-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .shortage-action {
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shortage-action:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .shortage-action.added {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Editorial Numbered Ledger */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--ink-10);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sticky-col {
+      position: sticky;
+      top: 96px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--ink-65);
+      font-size: 0.98rem;
+      max-width: 38ch;
+    }
+
+    .ledger-rows {
+      border-top: 2px solid var(--ink);
+    }
+
+    .ledger-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--ink-10);
+    }
+
+    .ledger-num {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .ledger-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ledger-item p {
+      color: var(--ink-65);
+      font-size: 0.95rem;
+      max-width: 58ch;
+    }
+
+    /* Desktop <-> Mobile Sync Architecture */
+    .sync-split {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .sync-box {
+      border: 1px solid var(--ink-20);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .sync-box.accent-box {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .sync-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sync-box.accent-box .sync-tag {
+      color: var(--bg);
+      opacity: 0.7;
+    }
+
+    .sync-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sync-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .sync-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sync-list li::before {
+      content: "—";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sync-box.accent-box .sync-list li::before {
+      color: var(--bg);
+    }
+
+    .sync-footer-bar {
+      padding-top: 18px;
+      border-top: 1px solid var(--ink-10);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sync-box.accent-box .sync-footer-bar {
+      border-top-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .sync-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sync-action-link:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .sync-box.accent-box .sync-action-link {
+      border-color: var(--bg);
+      color: var(--bg);
+    }
+
+    .sync-box.accent-box .sync-action-link:hover {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Direct Downloads & Pharmacy Activation */
+    .cta-section {
+      padding: 80px 0;
+    }
+
+    .cta-frame {
+      border: 2px solid var(--ink);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .download-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .dl-card {
+      border: 1px solid var(--ink-20);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: var(--bg);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dl-card:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-08);
+    }
+
+    .dl-card > div {
+      width: 100%;
+    }
+
+    .dl-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    .dl-tag-ltr {
+      direction: ltr;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .dl-sub {
+      font-size: 0.82rem;
+      color: var(--ink-65);
+      line-height: 1.5;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .dl-btn.outline {
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .dl-btn:hover {
+      opacity: 0.92;
+    }
+
+    .cta-form {
+      display: grid;
+      gap: 12px;
+      border-right: 1px solid var(--ink-10);
+      padding-right: 28px;
+    }
+
+    .form-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .cta-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--ink-20);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background-color: var(--bg);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .cta-input:focus {
+      border-color: var(--accent);
+    }
+
+    .cta-submit {
+      background-color: var(--ink);
+      color: var(--bg);
+      padding: 14px 20px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .cta-submit:hover {
+      background-color: var(--accent);
+    }
+
+    .form-feedback {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--ink-10);
+      padding: 32px 0;
+      font-size: 0.86rem;
+      color: var(--ink-65);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .credit-link {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      direction: ltr;
+    }
+
+    .credit-link:hover {
+      color: var(--accent);
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .section-grid,
+      .sync-split,
+      .cta-frame {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky-col {
+        position: static;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cta-form {
+        border-right: none;
+        border-top: 1px solid var(--ink-10);
+        padding-right: 0;
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-bar {
+        padding: 12px 0;
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 1.08rem;
+        gap: 7px;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+      }
+
+      .nav-meta {
+        gap: 6px;
+        font-size: 0.78rem;
+      }
+
+      .shortage-pill {
+        padding: 5px 9px;
+        gap: 5px;
+      }
+
+      .nav-app-btn {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        gap: 4px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .primary-cta,
+      .secondary-cta {
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+      }
+
+      .rx-tabs,
+      .download-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .rx-tab {
+        border-left: none;
+        border-bottom: 1px solid var(--ink-10);
+      }
+
+      .cta-frame {
+        padding: 24px;
+      }
+
+      .ledger-item {
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand" aria-label="RxEgypt">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2.2" />
+          </svg>
+        </span>
+        RxEgypt
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#workflow">سير العمل</a>
+        <a href="#sync">الديسكتوب والموبايل</a>
+        <a href="#download">نسخة الصيدلية والتحميل</a>
+      </nav>
+
+      <div class="nav-meta">
+        <div class="shortage-pill" id="shortagePill">
+          <span>النواقص:</span>
+          <strong id="shortageCount">0</strong>
+        </div>
+        <a href="/" class="nav-app-btn">
+          <span>فتح التطبيق</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Hero with Interactive Live Rx Ledger -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">لصيادلة مصر — موبايل وديسكتوب</div>
+          <h1>السعر، البديل، والجرعة الدقيقة قبل ما تسلّم الروشتة.</h1>
+          <p class="hero-lead">
+            <strong>RxEgypt</strong> يجمع تسعير أدوية السوق المصري، فصل جرعات الكبار عن الأطفال،
+            ومتابعة النواقص والآجل والشفتات في شاشة واحدة تشتغل أوفلاين على الكاشير وتتزامن لحظياً مع موبايلك.
+          </p>
+          <div class="hero-actions">
+            <a href="/" class="primary-cta">
+              <span>تشغيل نسخة الديسكتوب والويب الآن</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </a>
+            <a href="#download" class="secondary-cta">
+              <span>تحميل تطبيق الأندرويد (APK)</span>
+            </a>
+          </div>
+          <div class="hero-note">
+            <span><i class="dot"></i>يعمل أوفلاين عند انقطاع الإنترنت</span>
+            <span><i class="dot"></i>فصل إلزامي لجرعات الأطفال عن الكبار</span>
+          </div>
+        </div>
+
+        <!-- Interactive Egyptian Rx Workbench -->
+        <div class="rx-workbench" aria-label="محاكاة فحص الروشتة الحية">
+          <div class="rx-topbar">
+            <div class="rx-topbar-left">
+              <span class="rx-code">RX #2026-084</span>
+              <span>اضغط على أي صنف لفحصه</span>
+            </div>
+            <span>تسعير السوق المصري</span>
+          </div>
+
+          <div class="rx-tabs" role="tablist">
+            <button class="rx-tab active" role="tab" aria-selected="true" data-drug="augmentin">
+              <span class="rx-tab-name">Augmentin 1 GM</span>
+              <span class="rx-tab-sub">مضاد حيوي — 14 قرص</span>
+            </button>
+            <button class="rx-tab" role="tab" aria-selected="false" data-drug="cataflam">
+              <span class="rx-tab-name">Cataflam 50mg</span>
+              <span class="rx-tab-sub">مسكن ومضاد التهاب</span>
+            </button>
+            <button class="rx-tab" role="tab" aria-selected="false" data-drug="concor">
+              <span class="rx-tab-name">Concor 5mg</span>
+              <span class="rx-tab-sub">ضغط وقلب — 30 قرص</span>
+            </button>
+          </div>
+
+          <div class="rx-body" id="rxBody">
+            <div class="rx-head-row">
+              <div>
+                <div class="drug-title" id="drugTitle">AUGMENTIN 1 GM 14 F.C. TABS</div>
+                <div class="drug-ingredient" id="drugIngredient">
+                  المادة الفعالة: Amoxicillin 875mg + Clavulanic Acid 125mg (مادتان)
+                </div>
+              </div>
+              <div class="price-box">
+                <div class="price-value" id="drugPrice">210 ج.م</div>
+                <div class="price-unit" id="drugPack">العبوة: شريطين (14 قرص)</div>
+              </div>
+            </div>
+
+            <div class="dose-panel">
+              <div class="dose-header">
+                <span class="dose-label">بروتوكول الجرعة المرجعي (فصل كبار / أطفال)</span>
+                <div class="dose-switch" role="group" aria-label="اختيار الفئة العمرية">
+                  <button class="dose-btn active" data-age="adult">جرعة الكبار</button>
+                  <button class="dose-btn" data-age="pediatric">جرعة الأطفال</button>
+                </div>
+              </div>
+              <p class="dose-text" id="doseText"></p>
+              <p class="dose-warning" id="doseWarning"></p>
+            </div>
+
+            <div class="alt-title">المثائل المطابقة بنفس عدد المواد الفعالة والتركيز</div>
+            <div class="alt-list" id="altList"></div>
+
+            <div class="rx-footer">
+              <span class="stock-status" id="stockStatus"></span>
+              <button class="shortage-action" id="shortageBtn" type="button">
+                أضف الصنف لقائمة النواقص
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Specification Ledger -->
+    <section class="section" id="workflow">
+      <div class="container section-grid">
+        <div class="sticky-col reveal">
+          <h2>مصمم لسرعة الوقفة على الكونتر</h2>
+          <p class="section-desc">
+            كل شاشة في RxEgypt مبنية لتختصر وقت البحث وتمنع أخطاء الصرف اليومية بدون قوائم معقدة.
+          </p>
+        </div>
+
+        <div class="ledger-rows">
+          <article class="ledger-item reveal">
+            <div class="ledger-num">01</div>
+            <div>
+              <h3>فصل كامل بين جرعات الكبار والأطفال</h3>
+              <p>
+                لا اختلاط بين تركيزات الشراب والأقراص. تظهر جرعة الكبار وتعديل الكلى CrCl في مسار مستقل تماماً عن حسابات وزن الأطفال، مع تنبيه واضح عند عدم ملاءمة التركيز للعمر.
+              </p>
+            </div>
+          </article>
+
+          <article class="ledger-item reveal">
+            <div class="ledger-num">02</div>
+            <div>
+              <h3>المثائل والبدائل بتطابق دقيق للمواد الفعالة</h3>
+              <p>
+                بمجرد نقص صنف في السوق المصري، يعرض النظام المثائل المطابقة لنفس عدد المواد الفعالة (مادة، مادتين، أو ثلاث) ونفس الشكل الصيدلي مرتبة من الأوفر سعراً.
+              </p>
+            </div>
+          </article>
+
+          <article class="ledger-item reveal">
+            <div class="ledger-num">03</div>
+            <div>
+              <h3>تسعير الروشتات والآجل وكشف الحساب</h3>
+              <p>
+                إضافة سريعة بالباركود أو الكاميرا مع دعم صرف العلبة والشريط والقرص، متابعة ديون العملاء الآجل، وتصدير شيت Excel عربي وإرسال الفواتير عبر واتساب.
+              </p>
+            </div>
+          </article>
+
+          <article class="ledger-item reveal">
+            <div class="ledger-num">04</div>
+            <div>
+              <h3>مساعد إكلينيكي يراجع التداخلات وقراءة الروشتات OCR</h3>
+              <p>
+                اسأل عن التداخلات بين أصناف الروشتة أو بدائل الحمل والرضاعة مع استناد لقاعدة الـ 200 مونوغراف، أو صوّر الروشتة لاستخراج الأصناف وتسعيرها مباشرة بالسلة.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop & Mobile Sync Section -->
+    <section class="section" id="sync">
+      <div class="container">
+        <div class="sync-split">
+          <div class="sync-box reveal">
+            <div>
+              <div class="sync-tag">Desktop POS — نظام الكاشير والويب</div>
+              <h3>إدارة الكاشير والمخزون والنواقص على الكمبيوتر</h3>
+              <ul class="sync-list">
+                <li>بحث فوري بالاسم التجاري، المادة الفعالة، أو مسح الباركود الخطي وثنائي الأبعاد.</li>
+                <li>متابعة المخزون وتواريخ الصلاحية وكشف النواقص وحدود إعادة الطلب.</li>
+                <li>فواتير المشتريات والمرتجعات وتقفيل ورديات الصيادلة وتقارير الشفت.</li>
+                <li>تخزين محلي أوفلاين بالكامل (IndexedDB) يعمل بلا توقف عند انقطاع الشبكة.</li>
+              </ul>
+            </div>
+            <div class="sync-footer-bar">
+              <span>تخزين محلي فوري • PWA & Web</span>
+              <a href="/" class="sync-action-link">افتح نسخة الديسكتوب الآن</a>
+            </div>
+          </div>
+
+          <div class="sync-box accent-box reveal">
+            <div>
+              <div class="sync-tag">Android App — تطبيق الصيدلي</div>
+              <h3>صيدليتك في جيبك خارج الكونتر</h3>
+              <ul class="sync-list">
+                <li>مراجعة المبيعات والآجل وديون العملاء وتقارير الصيدلية لحظياً.</li>
+                <li>موسوعة الدواء المصري ودليل المونوغرافات السريرية أوفلاين بالكامل.</li>
+                <li>حاسبة جرعات الأطفال بالوزن وفحص التداخلات الدوائية (DDI) في ثوانٍ.</li>
+                <li>مزامنة مشفّرة ثنائية الاتجاه بين تطبيق الموبايل ونظام الديسكتوب.</li>
+              </ul>
+            </div>
+            <div class="sync-footer-bar">
+              <span>RxEgypt APK • 21.8 MB</span>
+              <a href="/download/rxegypt.apk" download="RxEgypt-debug.apk" class="sync-action-link">
+                تحميل للأندرويد (APK)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Access & Download Center -->
+    <section class="cta-section" id="download">
+      <div class="container">
+        <div class="cta-frame reveal">
+          <div>
+            <div class="eyebrow">التشغيل والتحميل المباشر — صيدليات مصر</div>
+            <h2>ابدأ على جهاز الكاشير وموبايلك الآن</h2>
+            <p class="section-desc">
+              شغّل نظام الديسكتوب مباشرة من المتصفح (أو ثبّته كـ PWA على Windows)، أو حمّل حزمة الأندرويد الجاهزة للتثبيت الفوري أوفلاين.
+            </p>
+
+            <div class="download-cards">
+              <div class="dl-card">
+                <div>
+                  <div class="dl-title">
+                    تطبيق الأندرويد <span class="dl-tag-ltr">(Android APK)</span>
+                  </div>
+                  <p class="dl-sub">ملف تثبيت مباشر لهواتف أندرويد بقاعدة البيانات المحلية الكاملة (21.8 ميجابايت).</p>
+                </div>
+                <a href="/download/rxegypt.apk" download="RxEgypt-debug.apk" class="dl-btn" id="apkDownloadBtn">
+                  <span>تحميل RxEgypt APK</span>
+                </a>
+              </div>
+
+              <div class="dl-card">
+                <div>
+                  <div class="dl-title">
+                    نسخة الديسكتوب والويب <span class="dl-tag-ltr">(Desktop POS)</span>
+                  </div>
+                  <p class="dl-sub">تفتح مباشرة في المتصفح وتعمل أوفلاين. يمكنك اختيار «تثبيت التطبيق» من شريط العنوان.</p>
+                </div>
+                <a href="/" class="dl-btn outline">
+                  <span>فتح نظام الديسكتوب الآن</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="cta-form" id="accessForm" novalidate>
+            <div class="form-heading">تسجيل بيانات الصيدلية لطلب التفعيل السحابي</div>
+            <input
+              class="cta-input"
+              type="text"
+              id="pharmacyName"
+              placeholder="اسم الصيدلية (مثال: صيدلية النور)"
+              required
+            />
+            <input
+              class="cta-input"
+              type="text"
+              id="pharmacyEmail"
+              placeholder="البريد الإلكتروني أو رقم الواتساب"
+              required
+            />
+            <button class="cta-submit" type="submit">حفظ طلب التفعيل</button>
+            <div class="form-feedback" id="formFeedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 RxEgypt — نظام الصيدلية والمساعد الإكلينيكي.</span>
+      <a
+        class="credit-link"
+        href="https://www.instagram.com/misarahamed.webdeveloper/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Design prompt by @misarahamed.webdeveloper
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const drugs = {
+      augmentin: {
+        title: "AUGMENTIN 1 GM 14 F.C. TABS",
+        ingredient: "المادة الفعالة: Amoxicillin + Clavulanic Acid (مادتان — أقراص)",
+        price: "210 ج.م",
+        pack: "العبوة: 14 قرصاً (تسعيرة رسمية)",
+        stock: "الرصيد بالمخزن: 2 عبوة فقط — قرب حد النواقص",
+        doses: {
+          adult: "قرص واحد (1 جم) كل 12 ساعة مع بداية الوجبة لمدة 7 إلى 10 أيام حسب نوع وشدة العدوى.",
+          pediatric: "تركيز 1 جم أقراص مخصص للكبار (40 كجم فأكثر). للأطفال تحت 40 كجم يُصرف تركيز الشراب (312 / 457 / ES-600) محسوباً بالوزن من حاسبة الأطفال المنفصلة."
+        },
+        warnings: {
+          adult: "تنبيه: اسأل المريض عن حساسية البنسيلين أو وجود قصور كلوي حاد قبل الصرف.",
+          pediatric: "تنبيه أطفال: يُحفظ الشراب بعد الحل في الثلاجة ويُتخلص من المتبقي بعد 7 أيام."
+        },
+        alternatives: [
+          { name: "CURAM 1GM 12 F.C. TABS", price: "180 ج.م" },
+          { name: "MEGAMOX 1GM 14 F.C. TAB", price: "178 ج.م" },
+          { name: "HIBIOTIC 1 GM 16 TAB", price: "173 ج.م" }
+        ]
+      },
+      cataflam: {
+        title: "CATAFLAM 50 MG 20 SUGAR C.TABS",
+        ingredient: "المادة الفعالة: Diclofenac Potassium 50mg (مادة واحدة — أقراص)",
+        price: "86 ج.م",
+        pack: "العبوة: 20 قرصاً (تسعيرة رسمية)",
+        stock: "الرصيد بالمخزن: 18 عبوة — متوفر",
+        doses: {
+          adult: "قرص 50 مجم كل 8 إلى 12 ساعة بعد الأكل عند اللزوم (الحد الأقصى 150 مجم يومياً).",
+          pediatric: "تركيز 50 مجم أقراص غير مناسب للأطفال دون 14 عاماً. لخيارات الأطفال راجع البدائل المخصصة للعمر أو الجرعة الآمنة من الباراسيتامول في تبويب الأطفال."
+        },
+        warnings: {
+          adult: "تنبيه: يُتجنب في مرضى قرحة المعدة، القصور الكلوي، والثلث الأخير من الحمل.",
+          pediatric: "تنبيه أطفال: تجنب مسكنات NSAIDs في حالات الجفاف أو الاشتباه بحمى فيروسية."
+        },
+        alternatives: [
+          { name: "RAPIDUS 50MG 20 F.C. TABS", price: "60 ج.م" },
+          { name: "DOLPHIN K 50MG 20 F.C. TAB", price: "42 ج.م" },
+          { name: "ADWIFLAM 50MG E.R. 30 CAPS", price: "29.25 ج.م" }
+        ]
+      },
+      concor: {
+        title: "CONCOR 5 MG 30 F.C. TABS",
+        ingredient: "المادة الفعالة: Bisoprolol Fumarate 5mg (مادة واحدة — أقراص)",
+        price: "72 ج.م",
+        pack: "العبوة: 30 قرصاً (تسعيرة رسمية)",
+        stock: "الرصيد بالمخزن: 1 عبوة فقط — ناقص بالمخازن",
+        doses: {
+          adult: "قرص واحد 5 مجم صباحاً مرة يومياً (قد تُعدّل الجرعة من 2.5 حتى 10 مجم تحت إشراف طبيب القلب).",
+          pediatric: "لا توجد جرعة روتينية قياسية معتمدة للأطفال في المستحضرات الصلبة للبالغين؛ يُصرف فقط بأمر استشاري قلب أطفال."
+        },
+        warnings: {
+          adult: "تنبيه: لا يُوقف الدواء فجأة لتجنب ارتفاع الضغط الارتدادي؛ حذر مع مرضى الربو.",
+          pediatric: "تنبيه أطفال: يُمنع تعديل التركيز أو الاستبدال بتركيبة مركبة تحتوي على مدر للبول بدون أمر الطبيب."
+        },
+        alternatives: [
+          { name: "BISOCARD 5MG 30 F.C.TAB", price: "63 ج.م" },
+          { name: "BISTOL 5MG 20 F.C.TAB", price: "34 ج.م" },
+          { name: "CAPROL 5MG 30TAB", price: "18 ج.م" }
+        ]
+      }
+    };
+
+    const SHORTAGES_KEY = "rxegypt_landing_shortages";
+    const REQUESTS_KEY = "rxegypt_beta_requests";
+    let currentDrug = "augmentin";
+    let currentAge = "adult";
+
+    const loadSavedShortages = () => {
+      try {
+        const raw = localStorage.getItem(SHORTAGES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed.filter((x) => x in drugs) : []);
+      } catch {
+        return new Set();
+      }
+    };
+
+    const shortages = loadSavedShortages();
+
+    const saveShortages = () => {
+      try {
+        localStorage.setItem(SHORTAGES_KEY, JSON.stringify(Array.from(shortages)));
+      } catch {
+        // Ignore storage errors in private browsing mode
+      }
+    };
+
+    const rxBody = document.getElementById("rxBody");
+    const drugTitle = document.getElementById("drugTitle");
+    const drugIngredient = document.getElementById("drugIngredient");
+    const drugPrice = document.getElementById("drugPrice");
+    const drugPack = document.getElementById("drugPack");
+    const doseText = document.getElementById("doseText");
+    const doseWarning = document.getElementById("doseWarning");
+    const altList = document.getElementById("altList");
+    const stockStatus = document.getElementById("stockStatus");
+    const shortageBtn = document.getElementById("shortageBtn");
+    const shortageCount = document.getElementById("shortageCount");
+    const shortagePill = document.getElementById("shortagePill");
+
+    function updateShortageBadge() {
+      shortageCount.textContent = String(shortages.size);
+      shortagePill.classList.toggle("has-items", shortages.size > 0);
+    }
+
+    function renderDrug(animate = true) {
+      const data = drugs[currentDrug];
+      const updateDOM = () => {
+        drugTitle.textContent = data.title;
+        drugIngredient.textContent = data.ingredient;
+        drugPrice.textContent = data.price;
+        drugPack.textContent = data.pack;
+        doseText.textContent = data.doses[currentAge];
+        doseWarning.textContent = data.warnings[currentAge];
+        stockStatus.textContent = data.stock;
+
+        altList.innerHTML = data.alternatives
+          .map(
+            (alt) => `
+              <div class="alt-row">
+                <span class="alt-name">${alt.name}</span>
+                <div class="alt-meta">
+                  <span>مثيل مطابق</span>
+                  <span class="alt-price">${alt.price}</span>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        const isAdded = shortages.has(currentDrug);
+        shortageBtn.classList.toggle("added", isAdded);
+        shortageBtn.textContent = isAdded
+          ? "تمت الإضافة لقائمة النواقص — إزالة"
+          : "أضف الصنف لقائمة النواقص";
+        updateShortageBadge();
+      };
+
+      if (!animate) {
+        updateDOM();
+        return;
+      }
+
+      rxBody.classList.add("updating");
+      setTimeout(() => {
+        updateDOM();
+        rxBody.classList.remove("updating");
+      }, 130);
+    }
+
+    document.querySelectorAll(".rx-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".rx-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        currentDrug = tab.dataset.drug;
+        renderDrug(true);
+      });
+    });
+
+    document.querySelectorAll(".dose-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".dose-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentAge = btn.dataset.age;
+        renderDrug(false);
+      });
+    });
+
+    shortageBtn.addEventListener("click", () => {
+      if (shortages.has(currentDrug)) {
+        shortages.delete(currentDrug);
+      } else {
+        shortages.add(currentDrug);
+      }
+      saveShortages();
+      renderDrug(false);
+    });
+
+    document.getElementById("accessForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pharmacyName").value.trim();
+      const contact = document.getElementById("pharmacyEmail").value.trim();
+      const feedback = document.getElementById("formFeedback");
+
+      if (!name || !contact) {
+        feedback.textContent = "يرجى إدخال اسم الصيدلية ووسيلة التواصل.";
+        return;
+      }
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(REQUESTS_KEY) || "[]");
+        existing.push({ pharmacyName: name, contact, createdAt: new Date().toISOString() });
+        localStorage.setItem(REQUESTS_KEY, JSON.stringify(existing));
+      } catch {
+        // Ignore storage error
+      }
+
+      feedback.textContent = `تم حفظ طلب "${name}" بنجاح. يمكنك تشغيل نسخة الويب والديسكتوب أو تحميل الـ APK مباشرة الآن.`;
+      e.target.reset();
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    renderDrug(false);
+  </script>
+</body>
+</html>

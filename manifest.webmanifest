@@ -1,0 +1,26 @@
+{
+  "name": "RxEgypt — دليل الصيدلي الإكلينيكي",
+  "short_name": "RxEgypt",
+  "description": "منصة الصيدلي المصري المتكاملة للبحث الدوائي والجرعات والتفاعلات الدوائية وإدارة الصيدلية.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B63CE",
+  "background_color": "#FFFFFF",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/assets/app_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
